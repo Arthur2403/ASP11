@@ -1,0 +1,6 @@
+﻿@model IEnumerable<ContactsHtmxApp.Models.Contact>
+
+@foreach (var contact in Model)
+{
+    <partial name="_SingleRow" model="contact" />
+}

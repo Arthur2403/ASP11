@@ -1,0 +1,16 @@
+﻿@model ContactsHtmxApp.Models.Contact
+
+<tr id="contact-row-@Model.Id">
+    <td>@Model.Name</td>
+    <td>@Model.Email</td>
+    <td>@Model.Phone</td>
+    <td>
+        <button type="button"
+                class="btn btn-sm btn-outline-primary"
+                hx-get="/Contact/EditRow/@Model.Id"
+                hx-target="#contact-row-@Model.Id"
+                hx-swap="outerHTML">
+            Редагувати
+        </button>
+    </td>
+</tr>

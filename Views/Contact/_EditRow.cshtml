@@ -1,0 +1,36 @@
+﻿@model ContactsHtmxApp.Models.Contact
+
+<tr id="contact-row-@Model.Id">
+    <td>
+        <input type="text" name="Name" value="@Model.Name" class="form-control form-control-sm" required />
+    </td>
+    <td>
+        <input type="email" name="Email" value="@Model.Email" class="form-control form-control-sm" />
+    </td>
+    <td>
+        <input type="text" name="Phone" value="@Model.Phone" class="form-control form-control-sm" />
+    </td>
+    <td>
+        <div class="d-flex align-items-center gap-2">
+            <button type="button"
+                    class="btn btn-sm btn-primary"
+                    hx-put="/Contact/UpdateRow/@Model.Id"
+                    hx-include="closest tr"
+                    hx-target="#contact-row-@Model.Id"
+                    hx-swap="outerHTML"
+                    hx-indicator="#spinner-@Model.Id">
+                Зберегти
+            </button>
+
+            <button type="button"
+                    class="btn btn-sm btn-secondary"
+                    hx-get="/Contact/Search"
+                    hx-target="#contact-table-body"
+                    onclick="event.stopPropagation();">
+                Скасувати
+            </button>
+
+            <span id="spinner-@Model.Id" class="spinner-border spinner-border-sm text-primary htmx-indicator" role="status" aria-hidden="true"></span>
+        </div>
+    </td>
+</tr>

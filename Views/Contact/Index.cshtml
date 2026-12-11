@@ -1,0 +1,59 @@
+﻿@model ContactsHtmxApp.Models.ContactIndexViewModel
+@{
+    ViewData["Title"] = "Контакти";
+    ViewBag.InitialCount = Model.TotalCount;
+}
+
+<div class="mb-4">
+    <label for="search-input" class="form-label">Живий пошук</label>
+    <input id="search-input"
+           type="text"
+           name="query"
+           class="form-control"
+           placeholder="Пошук за ім'ям, email або телефоном..."
+           hx-get="/Contact/Search"
+           hx-trigger="input changed delay:300ms"
+           hx-target="#contact-table-body" />
+</div>
+
+<form id="create-contact-form"
+      class="row g-2 mb-4"
+      hx-post="/Contact/Create"
+      hx-target="#contact-table-body"
+      hx-swap="beforeend">
+    <div class="col-md-4">
+        <input type="text" name="Name" class="form-control" placeholder="Ім'я *" required />
+    </div>
+    <div class="col-md-4">
+        <input type="email" name="Email" class="form-control" placeholder="Email" />
+    </div>
+    <div class="col-md-2">
+        <input type="text" name="Phone" class="form-control" placeholder="Телефон" />
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-success">Додати</button>
+    </div>
+</form>
+
+<table class="table table-bordered align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Ім'я</th>
+            <th>Email</th>
+            <th>Телефон</th>
+            <th style="width: 180px;">Дії</th>
+        </tr>
+    </thead>
+    <tbody id="contact-table-body">
+        <partial name="_ContactRows" model="Model.InitialContacts" />
+    </tbody>
+</table>
+
+<script>
+    document.body.addEventListener("contactCreated", function () {
+        const form = document.getElementById("create-contact-form");
+        if (form instanceof HTMLFormElement) {
+            form.reset();
+        }
+    });
+</script>
